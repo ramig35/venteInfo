@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechShop - Appareils Informatiques</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <nav>
+    <div class="logo">TechShop<span class="point">.</span></div>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#produits">Produits</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- BANNIERE D'ACCUEIL -->
+  <header>
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=400&fit=crop" alt="Banniere informatique">
+    <div class="header-texte">
+      <p class="eyebrow">Materiel informatique a Madagascar</p>
+      <h1>Bienvenue sur TechShop</h1>
+      <p>Les meilleurs appareils informatiques au meilleur prix</p>
+      <a href="#produits" class="bouton">Voir les produits</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION PRODUITS -->
+    <section id="produits">
+      <h2>Nos Produits</h2>
+      <p class="indice-clic">Cliquez sur un produit pour voir ses details</p>
+
+      <!-- BARRE DE RECHERCHE -->
+      <div class="barre-recherche">
+        <input type="text" id="champ-recherche" placeholder="Rechercher un produit...">
+      </div>
+
+      <!-- BOUTONS DE TRI PAR CATEGORIE -->
+      <div class="filtres-categorie">
+        <button class="btn-filtre actif" onclick="filtrerParCategorie('Tous')">Tous</button>
+        <button class="btn-filtre" onclick="filtrerParCategorie('Laptop')">Laptop</button>
+        <button class="btn-filtre" onclick="filtrerParCategorie('Accessoires')">Accessoires</button>
+        <button class="btn-filtre" onclick="filtrerParCategorie('Ecrans')">Ecrans</button>
+        <button class="btn-filtre" onclick="filtrerParCategorie('Stockage')">Stockage</button>
+        <button class="btn-filtre" onclick="filtrerParCategorie('Composants')">Composants</button>
+      </div>
+
+      <!-- Les cartes produits seront ajoutees ici par le JavaScript -->
+      <div class="grille-produits" id="grille-produits"></div>
+
+      <!-- Message si aucun produit ne correspond -->
+      <p id="aucun-resultat" style="display:none;">Aucun produit ne correspond a votre recherche.</p>
+    </section>
+
+    <!-- PANIER -->
+    <section id="panier">
+      <h2>Mon Panier</h2>
+      <div id="liste-panier">
+        <p>Votre panier est vide.</p>
+      </div>
+      <p id="total-panier"></p>
+      <button id="btn-vider" onclick="viderPanier()" style="display:none;">Vider le panier</button>
+      <button id="btn-commander" onclick="ouvrirCommande()" style="display:none;">Valider la commande</button>
+    </section>
+
+    <!-- FORMULAIRE DE COMMANDE (cache par defaut) -->
+    <section id="formulaire-commande" style="display:none;">
+      <h2>Informations de paiement</h2>
+
+      <!-- Recapitulatif du panier -->
+      <div id="recap-commande"></div>
+
+      <!-- Champs bancaires -->
+      <div class="champ">
+        <label for="nom-client">Nom complet</label>
+        <input type="text" id="nom-client" placeholder="Ex : Jean Dupont">
+      </div>
+
+      <div class="champ">
+        <label for="num-carte">Numero de carte bancaire</label>
+        <input type="text" id="num-carte" placeholder="Ex : 1234 5678 9012 3456" maxlength="19">
+      </div>
+
+      <div class="champ">
+        <label for="date-expiration">Date d'expiration</label>
+        <input type="text" id="date-expiration" placeholder="MM/AA" maxlength="5">
+      </div>
+
+      <div class="champ">
+        <label for="cvv">Code CVV</label>
+        <input type="text" id="cvv" placeholder="Ex : 123" maxlength="3">
+      </div>
+
+      <button onclick="confirmerCommande()">Confirmer le paiement</button>
+      <button onclick="fermerCommande()" class="btn-annuler">Annuler</button>
+
+      <!-- Message de confirmation (cache par defaut) -->
+      <p id="message-commande" style="display:none; color:green; font-weight:bold;">
+        Commande validee ! Merci pour votre achat.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Nous Contacter</h2>
+      <p>Email : contact@techshop.mg</p>
+      <p>Telephone : +261 34 00 000 00</p>
+      <p>Adresse : Antananarivo, Madagascar</p>
+    </section>
+
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <p>&copy; 2024 TechShop - Tous droits reserves</p>
+  </footer>
+
+  <script src="produits.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

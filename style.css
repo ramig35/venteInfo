@@ -1,0 +1,565 @@
+/* =========================================================
+   TECHSHOP — STYLE GLOBAL (design professionnel / B2B)
+   Palette : bleu ardoise profond, gris neutres, un seul accent
+   ========================================================= */
+
+:root {
+  --couleur-fond: #ffffff;
+  --couleur-fond-alt: #f7f8fa;
+  --couleur-texte: #1a1f2b;
+  --couleur-texte-clair: #5b6472;
+  --couleur-accent: #2455e6;
+  --couleur-accent-fonce: #1a3fc0;
+  --couleur-fonce: #0e1525;
+  --couleur-bordure: #e1e4e9;
+  --couleur-blanc: #ffffff;
+  --couleur-succes: #1c7a4d;
+  --couleur-succes-fond: #eaf6ef;
+  --couleur-erreur: #c4302b;
+  --couleur-erreur-fond: #fbeceb;
+
+  --police-titre: "Segoe UI", Roboto, Arial, sans-serif;
+  --police-texte: "Segoe UI", Roboto, Arial, sans-serif;
+  --police-mono: "Consolas", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--police-texte);
+  margin: 0;
+  padding: 0;
+  background-color: var(--couleur-fond-alt);
+  color: var(--couleur-texte);
+  font-size: 15px;
+  line-height: 1.5;
+
+  /* Garde le footer en bas meme si le contenu est court */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+a {
+  color: inherit;
+}
+
+/* Repere visuel clavier (accessibilite) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+nav {
+  background-color: var(--couleur-fonce);
+  color: var(--couleur-blanc);
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.logo .point {
+  color: var(--couleur-accent);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+}
+
+nav ul li a {
+  color: #c7ccd6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+nav ul li a:hover {
+  color: var(--couleur-blanc);
+}
+
+
+/* =========================================================
+   BANNIERE D'ACCUEIL
+   ========================================================= */
+
+header {
+  position: relative;
+  text-align: left;
+  background-color: var(--couleur-fonce);
+}
+
+header img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.35;
+}
+
+.header-texte {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  transform: translateY(-50%);
+  color: var(--couleur-blanc);
+  width: 90%;
+  max-width: 560px;
+}
+
+.header-texte .eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--couleur-accent);
+  margin: 0 0 12px;
+}
+
+.header-texte h1 {
+  font-family: var(--police-titre);
+  font-size: 38px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.header-texte p {
+  font-size: 16px;
+  margin-bottom: 26px;
+  color: #aab2c0;
+}
+
+.bouton {
+  display: inline-block;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-blanc);
+  padding: 12px 26px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.bouton:hover {
+  background-color: var(--couleur-accent-fonce);
+}
+
+
+/* =========================================================
+   SECTIONS GENERALES
+   ========================================================= */
+
+section {
+  padding: 56px 32px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+section h2 {
+  font-family: var(--police-titre);
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+}
+
+.indice-clic {
+  color: var(--couleur-texte-clair);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+
+/* =========================================================
+   RECHERCHE ET FILTRES
+   ========================================================= */
+
+.barre-recherche {
+  margin-bottom: 16px;
+}
+
+#champ-recherche {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 14px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: var(--police-texte);
+  background-color: var(--couleur-blanc);
+}
+
+#champ-recherche:focus {
+  outline: none;
+  border-color: var(--couleur-accent);
+  box-shadow: 0 0 0 3px rgba(36, 85, 230, 0.12);
+}
+
+.filtres-categorie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--couleur-bordure);
+  padding-bottom: 24px;
+}
+
+.btn-filtre {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  padding: 7px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--police-texte);
+  color: var(--couleur-texte-clair);
+  transition: all 0.15s;
+}
+
+.btn-filtre:hover {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent);
+}
+
+.btn-filtre.actif {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-blanc);
+  border-color: var(--couleur-accent);
+}
+
+#aucun-resultat {
+  color: var(--couleur-texte-clair);
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   GRILLE ET CARTES PRODUITS
+   ========================================================= */
+
+.grille-produits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .grille-produits {
+    grid-template-columns: 1fr;
+  }
+}
+
+.carte-produit {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.carte-produit:hover {
+  border-color: var(--couleur-accent);
+  box-shadow: 0 4px 14px rgba(14, 21, 37, 0.08);
+}
+
+.carte-produit img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  background-color: var(--couleur-fond-alt);
+}
+
+.categorie-produit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--couleur-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 0 0 6px;
+}
+
+.carte-produit h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--police-titre);
+}
+
+.carte-produit p:not(.categorie-produit) {
+  font-size: 13px;
+  color: var(--couleur-texte-clair);
+  margin-bottom: 14px;
+  min-height: 34px;
+}
+
+.prix {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--couleur-fonce);
+  margin-bottom: 14px;
+}
+
+.carte-produit button {
+  background-color: var(--couleur-fonce);
+  color: var(--couleur-blanc);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--police-texte);
+  width: 100%;
+  transition: background-color 0.15s;
+}
+
+.carte-produit button:hover {
+  background-color: var(--couleur-accent);
+}
+
+
+/* =========================================================
+   PANIER
+   ========================================================= */
+
+#panier {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  padding: 28px 32px;
+  max-width: 1140px;
+  margin: 0 auto 28px;
+}
+
+#liste-panier p {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--couleur-bordure);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#total-panier {
+  font-weight: 700;
+  font-size: 17px;
+  margin-top: 16px;
+  color: var(--couleur-fonce);
+}
+
+#btn-vider,
+#btn-commander {
+  margin-top: 8px;
+  margin-right: 10px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+#btn-vider {
+  background-color: var(--couleur-blanc);
+  color: var(--couleur-erreur);
+  border: 1px solid var(--couleur-erreur);
+}
+
+#btn-vider:hover {
+  background-color: var(--couleur-erreur-fond);
+}
+
+#btn-commander {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-blanc);
+}
+
+#btn-commander:hover {
+  background-color: var(--couleur-accent-fonce);
+}
+
+
+/* =========================================================
+   FORMULAIRE DE COMMANDE
+   ========================================================= */
+
+#formulaire-commande {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  padding: 28px 32px;
+  max-width: 1140px;
+  margin: 0 auto 28px;
+}
+
+#recap-commande {
+  background-color: var(--couleur-fond-alt);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+#recap-commande h3 {
+  font-family: var(--police-titre);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.champ {
+  margin-bottom: 16px;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--couleur-texte);
+}
+
+.champ input {
+  width: 100%;
+  max-width: 380px;
+  padding: 10px 12px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: var(--police-texte);
+}
+
+.champ input:focus {
+  outline: none;
+  border-color: var(--couleur-accent);
+  box-shadow: 0 0 0 3px rgba(36, 85, 230, 0.12);
+}
+
+.champ-invalide {
+  border-color: var(--couleur-erreur) !important;
+  background-color: var(--couleur-erreur-fond);
+}
+
+.champ-invalide:focus {
+  box-shadow: 0 0 0 3px rgba(196, 48, 43, 0.12) !important;
+}
+
+.message-erreur {
+  color: var(--couleur-erreur);
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+
+#formulaire-commande button {
+  border: none;
+  padding: 11px 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 10px;
+  margin-top: 4px;
+  transition: background-color 0.15s;
+}
+
+#formulaire-commande button:first-of-type {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-blanc);
+}
+
+#formulaire-commande button:first-of-type:hover {
+  background-color: var(--couleur-accent-fonce);
+}
+
+.btn-annuler {
+  background-color: var(--couleur-blanc);
+  color: var(--couleur-texte-clair);
+  border: 1px solid var(--couleur-bordure) !important;
+}
+
+.btn-annuler:hover {
+  background-color: var(--couleur-fond-alt);
+}
+
+#message-commande {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background-color: var(--couleur-succes-fond);
+  border: 1px solid var(--couleur-succes);
+  border-radius: 4px;
+  color: var(--couleur-succes) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+#contact {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  padding: 28px 32px;
+  max-width: 1140px;
+  margin: 0 auto 28px;
+}
+
+#contact p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--couleur-texte-clair);
+}
+
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+
+footer {
+  background-color: var(--couleur-fonce);
+  color: #8891a0;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}

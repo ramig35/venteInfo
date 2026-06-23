@@ -1,0 +1,149 @@
+/* =========================================================
+   PAGE DETAIL PRODUIT
+   Reprend les memes variables que style.css
+   ========================================================= */
+
+main {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 32px;
+}
+
+/* Lien retour */
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--couleur-texte-clair);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lien-retour:hover {
+  color: var(--couleur-accent);
+}
+
+/* Bloc principal du produit */
+.detail-bloc {
+  display: flex;
+  gap: 40px;
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  padding: 36px;
+}
+
+/* Sur mobile : colonne */
+@media (max-width: 650px) {
+  .detail-bloc {
+    flex-direction: column;
+  }
+}
+
+.detail-bloc img {
+  width: 380px;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background-color: var(--couleur-fond-alt);
+}
+
+.detail-infos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detail-infos h1 {
+  font-family: var(--police-titre);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: -0.3px;
+}
+
+.detail-infos p {
+  color: var(--couleur-texte-clair);
+  font-size: 14px;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.detail-infos .prix {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--couleur-fonce);
+  margin-bottom: 22px;
+}
+
+/* Caracteristiques */
+.caracteristiques {
+  margin-bottom: 24px;
+}
+
+.caracteristiques h3 {
+  font-family: var(--police-titre);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+  color: var(--couleur-texte-clair);
+}
+
+.caracteristiques ul {
+  padding-left: 0;
+  list-style: none;
+  color: var(--couleur-texte);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.caracteristiques li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.caracteristiques li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--couleur-accent);
+  border-radius: 50%;
+}
+
+/* Bouton ajouter */
+.detail-infos button {
+  background-color: var(--couleur-fonce);
+  color: var(--couleur-blanc);
+  border: none;
+  padding: 13px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  transition: background-color 0.15s;
+}
+
+.detail-infos button:hover {
+  background-color: var(--couleur-accent);
+}
+
+/* Message confirmation */
+#message-ajout {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background-color: var(--couleur-succes-fond);
+  border: 1px solid var(--couleur-succes);
+  border-radius: 4px;
+  color: var(--couleur-succes) !important;
+  font-weight: 600;
+  font-size: 13px;
+  width: fit-content;
+  display: none;
+}

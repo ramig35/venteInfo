@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechShop - Détail produit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">TechShop<span class="point">.</span></div>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#produits">Produits</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENU DU PRODUIT -->
+  <main>
+    <a class="lien-retour" href="index.html#produits">← Retour aux produits</a>
+
+    <div class="detail-bloc">
+
+      <!-- L'image sera remplie par le JS -->
+      <img id="produit-image" src="" alt="">
+
+      <div class="detail-infos">
+        <!-- Ces balises seront remplies par le JS -->
+        <h1 id="produit-nom"></h1>
+        <p id="produit-description"></p>
+
+        <div class="caracteristiques">
+          <h3>Caracteristiques :</h3>
+          <ul id="produit-caracteristiques"></ul>
+        </div>
+
+        <span class="prix" id="produit-prix"></span>
+        <button onclick="ajouterAuPanierDepuisDetail()">Ajouter au panier</button>
+        <p id="message-ajout">Produit ajoute au panier !</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <p>&copy; 2024 TechShop - Tous droits reserves</p>
+  </footer>
+
+  <script src="produits.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>
